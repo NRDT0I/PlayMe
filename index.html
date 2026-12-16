@@ -110,10 +110,10 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--viole
 .main.play-mode{padding:8px 16px;scroll-snap-type:y mandatory;scroll-padding:8px}
 .main.game-mode{padding:0;display:flex;flex-direction:column;scroll-snap-type:none}
 
-/* scroll cue */
+/* scroll cue — announcements only */
 .scroll-cue{position:absolute;right:16px;bottom:calc(86px + var(--safe-b));z-index:30;width:34px;height:34px;border-radius:50%;
   background:#2c2260d9;border:1px solid #5a4bb0;color:#cfc8f2;display:flex;align-items:center;justify-content:center;
-  backdrop-filter:blur(8px);box-shadow:0 8px 20px -8px #000c;opacity:0;pointer-events:none;transform:translateY(8px);transition:all .3s}
+  backdrop-filter:blur(8px);box-shadow:0 8px 20px -8px #000c;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .3s,transform .3s}
 .scroll-cue.show{opacity:.85;pointer-events:auto;transform:none;animation:cueBob 1.8s ease-in-out infinite}
 .scroll-cue:hover{opacity:1}
 .scroll-cue svg{width:16px;height:16px}
@@ -126,8 +126,8 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--viole
 .feed.play-feed{animation:feedFade .4s ease}
 @keyframes feedIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes feedFade{from{opacity:0}to{opacity:1}}
-.card{position:relative;border-radius:var(--r-card);padding:2px;background:var(--grad-border);
-  box-shadow:0 20px 44px -20px #000000b0;transition:box-shadow .35s}
+.card{position:relative;flex:0 0 auto;min-height:0;border-radius:var(--r-card);padding:2px;background:var(--grad-border);
+  box-shadow:0 20px 44px -20px #000000b0;overflow:hidden}
 .card::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--grad-gold);opacity:0;transition:opacity .5s}
 .app.premium .card::before{opacity:1}
 .card-in{position:relative;z-index:1;border-radius:calc(var(--r-card) - 2px);overflow:hidden;
@@ -137,27 +137,12 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--viole
 .card.locked{cursor:default}
 .card.clickable:focus-visible{outline:none;box-shadow:0 0 0 2px #c4b5fd99,0 20px 44px -20px #000000b0}
 .card.locked:focus-visible{outline:none;box-shadow:0 0 0 2px #8b84b455,0 20px 44px -20px #000000b0}
-
-/* gaze focus: card nearest the centre of the viewport */
-.card.in-focus{animation:focusPulse 2s ease-in-out infinite}
-.card.locked.in-focus{animation:focusSoft 2s ease-in-out infinite}
-.app.premium .card.in-focus{animation:focusGold 2s ease-in-out infinite}
-@keyframes focusPulse{
-  0%,100%{box-shadow:0 0 0 2px #a78bfa55,0 0 16px -4px #8b5cf677,0 20px 44px -20px #000000b0}
-  50%{box-shadow:0 0 0 3px #c4b5fdaa,0 0 30px -2px #a855f7bb,0 20px 44px -20px #000000b0}}
-@keyframes focusGold{
-  0%,100%{box-shadow:0 0 0 2px #f5c54255,0 0 16px -4px #f5c54277,0 20px 44px -20px #000000b0}
-  50%{box-shadow:0 0 0 3px #ffe9a8aa,0 0 30px -2px #f5c542bb,0 20px 44px -20px #000000b0}}
-@keyframes focusSoft{
-  0%,100%{box-shadow:0 0 0 2px #8b84b433,0 20px 44px -20px #000000b0}
-  50%{box-shadow:0 0 0 2px #8b84b466,0 0 20px -6px #8b5cf655,0 20px 44px -20px #000000b0}}
 .card.shake{animation:shake .45s}
 @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
-.card.pulse .card-in{animation:pulseGlow 1.6s ease-out}
-@keyframes pulseGlow{0%{box-shadow:inset 0 0 0 3px #f5c542}70%{box-shadow:inset 0 0 0 3px #f5c54200}100%{box-shadow:none}}
 
 .ph{position:relative;overflow:hidden;background:#1b1440}
-.portrait,.portrait svg{width:100%;height:100%;display:block}
+.portrait{position:absolute;inset:0}
+.portrait svg{width:100%;height:100%;display:block}
 .ph-fade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 46%,#2c226000 58%,#2c2260d9 92%,#2c2260 100%)}
 
 /* PLAY: one card fits exactly between tabs and nav */
@@ -188,8 +173,8 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--viole
 .cta:active{transform:scale(.97)}
 .cta svg{width:25px;height:22px;flex:none}
 
-/* ANNOUNCEMENTS: previous vertical layout, square card format */
-.card.ann{aspect-ratio:1/1}
+/* ANNOUNCEMENTS: vertical layout, strictly square card */
+.card.ann{aspect-ratio:1/1;height:var(--ann-h,auto)}
 .card.ann .card-in{height:100%;display:flex;flex-direction:column}
 .card.ann .ph{flex:1 1 auto;min-height:0}
 .badge{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:6px;
@@ -246,7 +231,6 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--viole
 
 /* ============ GAME SCREEN ============ */
 .game-visual{position:relative;flex:none;height:clamp(140px,24vh,220px);overflow:hidden;background:#1b1440}
-.game-visual .portrait svg{width:100%;height:100%}
 .gv-fade{position:absolute;inset:0;background:linear-gradient(180deg,#17113000 40%,#171130cc 88%,#171130 100%)}
 .gv-title{position:absolute;left:16px;right:16px;bottom:10px;min-width:0}
 .gv-title small{display:block;font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#b7a8ff;margin-bottom:2px}
@@ -308,7 +292,7 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--viole
 @keyframes toastIn{from{opacity:0;transform:translateY(16px) scale(.95)}to{opacity:1;transform:none}}
 @keyframes toastOut{to{opacity:0;transform:translateY(10px) scale(.96)}}
 
-/* short screens */
+/* small phones / short screens */
 @media (max-width:379px){
   .hd{padding:12px 12px 6px}
   .subbar{padding:6px 12px 10px}
@@ -322,6 +306,9 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--viole
   .game-visual{height:120px}.game-actions{min-height:132px}
   .card.play .cdesc{-webkit-line-clamp:2;margin:8px 0 10px}
   .card.play .cbody{padding:11px 15px 13px}
+  .ann-body{padding:9px 13px 11px}
+  .ann-desc{margin-bottom:7px}
+  .divider{margin-bottom:7px}
 }
 @media (max-height:600px){
   .card.play .cdesc{display:none}
@@ -365,7 +352,7 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--viole
 
 <script>
 'use strict';
-/* PlayMe · Match catalog prototype — iteration 5 */
+/* PlayMe · Match catalog prototype — iteration 6 */
 
 const IC = {
   gem:(s=22)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><path d="M7 3h10l4.2 5.6L12 21 2.8 8.6z" fill="url(#gGem)"/><path d="M7 3l2.2 5.6h5.6L17 3M2.8 8.6h18.4M9.2 8.6L12 21l2.8-12.4" stroke="#8a4a00" stroke-opacity=".38" fill="none"/><path d="M7 3h10l-2.2 5.6H9.2z" fill="#ffe49a" opacity=".9"/></svg>`,
@@ -453,7 +440,7 @@ const SCRIPTS={
       {label:'«Сначала скажи, что чувствуешь»',pts:6,reply:'«Смело. Но строки скажут честнее», — она улыбается.'}]}]
 };
 
-const KEY='playme-match-proto-v5';
+const KEY='playme-match-proto-v6';
 const freshState=()=>({gems:141,premium:false,datesDone:3,affinity:{vika:64,scarlett:38,eva:81},completed:{},reminded:{},motion:true});
 let state=freshState();
 try{const raw=localStorage.getItem(KEY);if(raw){const s=JSON.parse(raw);if(s&&typeof s==='object')state=Object.assign(freshState(),s);}}catch(e){}
@@ -662,7 +649,7 @@ function leaveGame(){
   const {id,from,applied,reward}=game;
   game=null;screen='match';tab=from;renderAll();
   requestAnimationFrame(()=>{const card=main.querySelector(`[data-id="${id}"][data-from="${from}"]`);
-    if(card){card.classList.add('pulse');card.scrollIntoView({behavior:state.motion?'smooth':'auto',block:'center'});setTimeout(()=>card.classList.remove('pulse'),1700);}});
+    if(card)card.scrollIntoView({behavior:state.motion?'smooth':'auto',block:'center'});});
   return {applied,reward};
 }
 function applyRewards(){
@@ -673,44 +660,38 @@ function applyRewards(){
   save();renderChrome();bumpGems();
 }
 
-/* layout sizing + gaze focus */
-function sizePlayCards(){
-  if(screen==='match'&&tab==='play'){
+/* explicit sizing: square announcements + full-height play card (device-proof) */
+function layoutCards(){
+  if(screen!=='match')return;
+  if(tab==='play'){
     const cs=getComputedStyle(main);
     const h=Math.max(300,main.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom));
-    main.style.setProperty('--play-h',h+'px');
+    main.style.setProperty('--play-h',Math.round(h)+'px');
+  }else{
+    main.querySelectorAll('.card.ann').forEach(card=>{
+      const w=card.offsetWidth;
+      if(w>0)card.style.height=w+'px';
+    });
   }
-}
-let focusRaf=null;
-function scheduleFocus(){if(focusRaf)return;focusRaf=requestAnimationFrame(()=>{focusRaf=null;updateFocusCard();});}
-function updateFocusCard(){
-  if(screen!=='match'){return;}
-  const cards=main.querySelectorAll('.card');
-  const r=main.getBoundingClientRect(),centre=r.top+r.height/2;
-  let best=null,bestD=Infinity;
-  cards.forEach(c=>{
-    const b=c.getBoundingClientRect();
-    const vis=Math.min(b.bottom,r.bottom)-Math.max(b.top,r.top);
-    if(vis<b.height*.3)return;
-    const d=Math.abs((b.top+b.bottom)/2-centre);
-    if(d<bestD){bestD=d;best=c;}
-  });
-  cards.forEach(c=>c.classList.toggle('in-focus',c===best));
 }
 function renderMain(){
   main.classList.toggle('game-mode',screen==='game');
   main.classList.toggle('play-mode',screen==='match'&&tab==='play');
   if(screen==='game'&&game)renderGame();else renderMatch();
-  sizePlayCards();updateScrollCue();scheduleFocus();setTimeout(scheduleFocus,520);
+  layoutCards();updateScrollCue();
+  requestAnimationFrame(()=>{layoutCards();updateScrollCue();});
 }
 function renderAll(){renderChrome();renderMain();}
 function bumpGems(){const chip=$('#gemChip');chip.classList.remove('bump');void chip.offsetWidth;chip.classList.add('bump');}
 function updateScrollCue(){
-  const show=screen==='match'&&(main.scrollHeight-main.clientHeight-main.scrollTop>24);
+  const show=screen==='match'&&tab==='ann'&&(main.scrollHeight-main.clientHeight-main.scrollTop>24);
   cue.classList.toggle('show',show);
 }
-main.addEventListener('scroll',()=>{scheduleFocus();updateScrollCue();},{passive:true});
-window.addEventListener('resize',()=>{sizePlayCards();scheduleFocus();updateScrollCue();});
+main.addEventListener('scroll',updateScrollCue,{passive:true});
+window.addEventListener('resize',()=>{layoutCards();updateScrollCue();});
+window.addEventListener('orientationchange',()=>setTimeout(()=>{layoutCards();updateScrollCue();},250));
+if('ResizeObserver' in window){new ResizeObserver(()=>{layoutCards();updateScrollCue();}).observe(main);}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{layoutCards();updateScrollCue();});
 
 /* snackbar */
 function toast(msg,opts={}){
